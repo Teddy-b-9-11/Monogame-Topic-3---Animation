@@ -47,7 +47,7 @@ namespace Monogame_Topic_3___Animation
             tribbleCreamRect = new Rectangle(30, 20, 100, 100);
 
             tribbleBrownSpeed = new Vector2(2, 2);
-            tribbleBrownRect = new Rectangle(30, 20, 100, 100);
+            tribbleBrownRect = new Rectangle(30, 40, 100, 100);
 
             base.Initialize();
         }
