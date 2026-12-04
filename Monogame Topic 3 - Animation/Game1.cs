@@ -12,9 +12,10 @@ namespace Monogame_Topic_3___Animation
         private SpriteBatch _spriteBatch;
 
         Random generator;
-        int randNum;
-       
-       
+        int randNum, newColor1, newColor2, newColor3;
+        int i;
+
+
 
         Rectangle window;
 
@@ -25,7 +26,7 @@ namespace Monogame_Topic_3___Animation
 
         SoundEffect tribbleCoo;
 
-        Color tribbleGreyColorMask;
+        Color tribbleGreyColorMask,BackgroundColorMask;
 
         public Game1()
         {
@@ -57,6 +58,11 @@ namespace Monogame_Topic_3___Animation
 
             backgroundRect  = new Rectangle(0, 0, window.Width, window.Height);
 
+            BackgroundColorMask = Color.White;
+            newColor1 = generator.Next(250);
+            newColor2 = generator.Next(250);
+            newColor3 = generator.Next(250);
+
             base.Initialize();
         }
 
@@ -79,27 +85,30 @@ namespace Monogame_Topic_3___Animation
                 Exit();
 
             // TODO: Add your update logic here
+            //Gray tribble
             tribbleGreyrect.X += (int)tribbleGreySpeed.X;
             if(tribbleGreyrect.Right > window.Width || tribbleGreyrect.Left < 0)
             {
+                BackgroundColorMask = new Color(newColor1, newColor2, newColor3);
                 tribbleGreySpeed.X *= -1;
                 tribbleCoo.Play();
+                newColor1 = generator.Next(250);
+                newColor2 = generator.Next(250);
+                newColor3 = generator.Next(250);
             }
 
             tribbleGreyrect.Y += (int)tribbleGreySpeed.Y;
             if (tribbleGreyrect.Bottom > window.Height || tribbleGreyrect.Top < 0)
             {
+                BackgroundColorMask = new Color(newColor1, newColor2, newColor3);
                 tribbleGreySpeed.Y *= -1;
                 tribbleCoo.Play();
+                newColor1 = generator.Next(250);
+                newColor2 = generator.Next(250);
+                newColor3 = generator.Next(250);
             }
 
-            //tribbleOrangeRect.X = (int)tribbleGreyrect.X;
-            //if (tribbleGreyrect.Right == tribbleOrangeRect.Left || tribbleGreyrect.Left == tribbleOrangeRect.Right)
-            //{
-            //    tribbleGreySpeed.X *= -1;
-            //    tribbleCoo.Play();
-            //}
-
+            //Orange tribble
             tribbleOrangeRect.Y += (int)tribbleOrangeSpeed.Y;
             if (tribbleOrangeRect.Bottom > window.Height || tribbleOrangeRect.Top < 0)
             {
@@ -111,25 +120,15 @@ namespace Monogame_Topic_3___Animation
                 tribbleCoo.Play();
             }
 
-            //tribbleOrangeRect.Y += (int)tribbleOrangeSpeed.Y;
-            //if (tribbleOrangeRect.Right == tribbleGreyrect.Right || tribbleOrangeRect.Left == tribbleGreyrect.Left)
-            //{
-            //    tribbleOrangeSpeed.Y++;
-            //    tribbleCoo.Play();
-            //}
 
+            //Brown tribble
             tribbleBrownRect.X += (int)tribbleBrownSpeed.X;
             if (tribbleBrownRect.Right > window.Width || tribbleBrownRect.Left < 0)
             {
-                tribbleBrownSpeed.X *= -1;
-                for (int i = 0; i < 50; i++)
-                {
-                    tribbleBrownRect.Y = generator.Next(window.Height);
-                }
-                for (int i = 0; i < 50; i++)
-                {
-                    tribbleBrownRect.X = generator.Next(window.Height);
-                }
+                tribbleBrownSpeed.Y *= -1;
+                tribbleBrownRect.Y = generator.Next(window.Height);
+                tribbleBrownRect.X = generator.Next(window.Height);
+                
                 tribbleCoo.Play();
             }
 
@@ -173,7 +172,7 @@ namespace Monogame_Topic_3___Animation
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(backgroudtexture, backgroundRect, Color.White);
+            _spriteBatch.Draw(backgroudtexture, backgroundRect, BackgroundColorMask);
             _spriteBatch.Draw(tribbleGreyTexture, tribbleGreyrect, Color.White);
             _spriteBatch.Draw(tribbleOrangeTexture, tribbleOrangeRect, Color.White);
             _spriteBatch.Draw(tribbleCreamTexture, tribbleCreamRect, Color.White);
