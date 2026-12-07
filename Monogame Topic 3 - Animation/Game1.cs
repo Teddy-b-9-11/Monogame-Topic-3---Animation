@@ -12,8 +12,8 @@ namespace Monogame_Topic_3___Animation
         private SpriteBatch _spriteBatch;
 
         Random generator;
-        int randNum, newColor1, newColor2, newColor3;
-        int i;
+        int newColor1, newColor2, newColor3;
+        
 
 
 
@@ -26,7 +26,7 @@ namespace Monogame_Topic_3___Animation
 
         SoundEffect tribbleCoo;
 
-        Color tribbleGreyColorMask,BackgroundColorMask;
+        Color BackgroundColorMask;
 
         public Game1()
         {
@@ -112,10 +112,10 @@ namespace Monogame_Topic_3___Animation
             tribbleOrangeRect.Y += (int)tribbleOrangeSpeed.Y;
             if (tribbleOrangeRect.Bottom > window.Height || tribbleOrangeRect.Top < 0)
             {
-                tribbleOrangeSpeed.Y *= -1;
-                for (int i = 0; i < 50; i++)
+                if (tribbleOrangeRect.Y == window.Height) 
                 {
-                    tribbleOrangeRect.X = generator.Next(window.Height);
+                    tribbleOrangeRect.Y = 0;
+                    tribbleOrangeSpeed.Y = +1;
                 }
                 tribbleCoo.Play();
             }
