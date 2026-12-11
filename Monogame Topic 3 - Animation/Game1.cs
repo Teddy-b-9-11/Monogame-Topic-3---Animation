@@ -13,13 +13,20 @@ namespace Monogame_Topic_3___Animation
 
         Random generator;
         int newColor1, newColor2, newColor3;
-        
 
+        enum Screen
+        {
+            Intro,
+            TribbleYard
+        }
 
+        Screen screen;
+
+        MouseState mouseState;
 
         Rectangle window;
 
-        Texture2D tribbleGreyTexture, tribbleOrangeTexture, tribbleCreamTexture, tribbleBrownTexture, backgroudtexture;
+        Texture2D tribbleGreyTexture, tribbleOrangeTexture, tribbleCreamTexture, tribbleBrownTexture, backgroudtexture, tribbleIntroTexture;
 
         Rectangle tribbleGreyrect, tribbleOrangeRect, tribbleCreamRect, tribbleBrownRect, backgroundRect;
         Vector2 tribbleGreySpeed, tribbleOrangeSpeed, tribbleCreamSpeed, tribbleBrownSpeed;
@@ -63,6 +70,8 @@ namespace Monogame_Topic_3___Animation
             newColor2 = generator.Next(250);
             newColor3 = generator.Next(250);
 
+            screen = Screen.Intro;
+
             base.Initialize();
         }
 
@@ -77,6 +86,7 @@ namespace Monogame_Topic_3___Animation
             tribbleBrownTexture = Content.Load<Texture2D>("tribbleBrown");
             tribbleCoo = Content.Load<SoundEffect>("tribble_Coo");
             backgroudtexture = Content.Load<Texture2D>("spaceQuestionMark");
+            tribbleIntroTexture = Content.Load<Texture2D>("tribble_intro");
         }
 
         protected override void Update(GameTime gameTime)
@@ -84,6 +94,17 @@ namespace Monogame_Topic_3___Animation
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            mouseState = Mouse.GetState();
+            if (screen == Screen.Intro)
+            {
+                if (mouseState.LeftButton == ButtonState.Pressed)
+                    screen = Screen.TribbleYard;
+
+            }
+            else if (screen == Screen.TribbleYard)
+            {
+                
+            
             // TODO: Add your update logic here
             //Gray tribble
             tribbleGreyrect.X += (int)tribbleGreySpeed.X;
@@ -147,20 +168,7 @@ namespace Monogame_Topic_3___Animation
                 tribbleCoo.Play();
             }
 
-            //tribbleCreamRect.Y += (int)tribbleCreamSpeed.Y;
-            //if (tribbleCreamSpeed.Y == 15)
-            //{
-            //    tribbleCreamSpeed.Y = 1;
-            //    tribbleCreamRect.Y = 0;
-            //    tribbleCoo.Play();
-            //}
-            //tribbleCreamRect.X += (int)tribbleCreamSpeed.X;
-            //if (tribbleCreamSpeed.X == 25)
-            //{
-            //    tribbleCreamSpeed.X = 1;
-            //    tribbleCreamRect.X = 0;
-            //    tribbleCoo.Play();
-            //}
+            }
 
             base.Update(gameTime);
         }
@@ -172,11 +180,18 @@ namespace Monogame_Topic_3___Animation
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(backgroudtexture, backgroundRect, BackgroundColorMask);
-            _spriteBatch.Draw(tribbleGreyTexture, tribbleGreyrect, Color.White);
-            _spriteBatch.Draw(tribbleOrangeTexture, tribbleOrangeRect, Color.White);
-            _spriteBatch.Draw(tribbleCreamTexture, tribbleCreamRect, Color.White);
-            _spriteBatch.Draw(tribbleBrownTexture, tribbleBrownRect, Color.White);
+            if (screen == Screen.Intro)
+            {
+                _spriteBatch.Draw(tribbleIntroTexture, new Rectangle(0, 0, 800, 600), Color.White);
+            }
+            else if (screen == Screen.TribbleYard)
+            {
+                _spriteBatch.Draw(backgroudtexture, backgroundRect, BackgroundColorMask);
+                _spriteBatch.Draw(tribbleGreyTexture, tribbleGreyrect, Color.White);
+                _spriteBatch.Draw(tribbleOrangeTexture, tribbleOrangeRect, Color.White);
+                _spriteBatch.Draw(tribbleCreamTexture, tribbleCreamRect, Color.White);
+                _spriteBatch.Draw(tribbleBrownTexture, tribbleBrownRect, Color.White);
+            }
 
             _spriteBatch.End();
 
